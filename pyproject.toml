@@ -6,6 +6,9 @@ build-backend = "setuptools.build_meta"
 name = "llama-from-scratch"
 version = "0.1.0"
 description = "From-scratch PyTorch implementation of a LLaMA-style Transformer with RoPE, RMSNorm, SwiGLU, GQA, KV-Cache, custom BPE/Char tokenizers, custom AdamW, and controlled ablations."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Nirek Jaiswal", email = "nirekjaiswal110106@gmail.com" }]
 requires-python = ">=3.10"
 dependencies = [
     "torch>=2.0.0",
@@ -14,6 +17,12 @@ dependencies = [
     "requests>=2.28.0",
     "tqdm>=4.65.0",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[tool.setuptools.packages.find]
+include = ["src*", "experiments*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,5 +1,10 @@
 # LLaMA-Style Transformer From Scratch
 
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-18%20passed-brightgreen.svg)](#1-run-verification-tests-18-tests)
+
 A clean, modular, from-scratch PyTorch implementation of a modern decoder-only Transformer architecture (**RoPE + RMSNorm + SwiGLU + Grouped-Query Attention + KV-Cache**), paired with a custom **AdamW** optimizer, **Byte-Pair Encoding (BPE)** & character tokenizers, **numerical unit tests**, and **controlled architectural ablation studies** on TinyShakespeare.
 
 > **No high-level building blocks**: every core primitive—`Linear`, `Embedding`, `RMSNorm`, `LayerNorm`, `Dropout`, `RotaryEmbedding`, `SwiGLU`, `GELUMLP`, `GroupedQueryAttention`, `KVCache`, `stable_softmax`, `cross_entropy_loss`, `clip_grad_norm`, and `AdamW`—is implemented directly with `nn.Parameter` and raw PyTorch tensor operations (no `nn.Transformer`, `nn.MultiheadAttention`, `nn.Linear`, `nn.LayerNorm`, `F.scaled_dot_product_attention`, or `torch.optim.AdamW`).
@@ -54,6 +59,7 @@ flowchart TD
 ## Repository Structure
 
 ```text
+├── .github/workflows/ci.yml   # GitHub Actions CI (pytest on Python 3.10 & 3.11)
 ├── src/
 │   ├── model/
 │   │   ├── config.py          # ModelConfig dataclass & ablation switches
@@ -71,7 +77,10 @@ flowchart TD
 │   ├── ablation_study.py      # Controlled 5-variant architectural ablation suite
 │   └── benchmark_kv_cache.py  # KV-cache latency scaling & memory footprint benchmark
 ├── tests/                     # 18 unit & numerical parity tests (pytest)
-└── results/                   # Generated ablation plots, metrics JSON, and samples
+├── results/                   # Generated ablation plots, metrics JSON, and samples
+├── LICENSE                    # MIT License
+├── pyproject.toml             # Package & pytest configuration
+└── requirements.txt           # Pip dependencies
 ```
 
 ---
@@ -119,6 +128,13 @@ KV-Cache memory footprint at `max_seq_len=2048` (`batch_size=1`, `fp32`):
 
 ## Quickstart
 
+### 0. Installation
+```bash
+git clone https://github.com/<your-username>/<your-repo>.git
+cd <your-repo>
+pip install -r requirements.txt
+```
+
 ### 1. Run Verification Tests (18 tests)
 ```bash
 python -m pytest -v
@@ -146,3 +162,30 @@ python -m src.generate --checkpoint checkpoints/baseline/checkpoint.pt --tokeniz
 python -m experiments.benchmark_kv_cache
 python -m experiments.ablation_study --max-steps 300 --batch-size 24 --seq-len 96
 ```
+
+Sample output from the 412K-parameter LLaMA baseline after 300 CPU steps (`results/sample_generation.txt`):
+```text
+ROMEO:
+I he dend to the fill, me your hall seas blows a gearther and and
+That he prown as dall sill there of lest.
+
+MODINT:
+Will thendes mided athand, pe brethe tof di
+```
+
+---
+
+## References
+
+- **LLaMA / LLaMA 2**: Touvron et al. (2023), *LLaMA: Open and Efficient Foundation Language Models* & *LLaMA 2: Open Foundation and Fine-Tuned Chat Models*
+- **RMSNorm**: Zhang & Sennrich (2019), *Root Mean Square Layer Normalization*
+- **RoPE**: Su et al. (2021), *RoFormer: Enhanced Transformer with Rotary Position Embedding*
+- **SwiGLU**: Shazeer (2020), *GLU Variants Improve Transformer*
+- **Grouped-Query Attention (GQA)**: Ainslie et al. (2023), *GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints*
+- **LayerNorm & GELU (Baselines)**: Ba et al. (2016), *Layer Normalization*; Hendrycks & Gimpel (2016), *Gaussian Error Linear Units (GELUs)*
+- **AdamW**: Loshchilov & Hutter (2017), *Decoupled Weight Decay Regularization*
+- **Byte-Pair Encoding (BPE)**: Sennrich et al. (2016), *Neural Machine Translation of Rare Words with Subword Units*; Radford et al. (2019), *Language Models are Unsupervised Multitask Learners*
+
+## License
+
+Released under the [MIT License](LICENSE).
