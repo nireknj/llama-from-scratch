@@ -130,8 +130,8 @@ KV-Cache memory footprint at `max_seq_len=2048` (`batch_size=1`, `fp32`):
 
 ### 0. Installation
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/nireknj/llama-from-scratch.git
+cd llama-from-scratch
 pip install -r requirements.txt
 ```
 
